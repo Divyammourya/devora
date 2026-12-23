@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.db
+*.db-journal
+workspaces/
+
+# Node / frontend
+node_modules/
+dist/
+public/monaco/
+.vite/
+
+# Tauri
+frontend/src-tauri/target/
+frontend/src-tauri/gen/
+
+# Local config and OS noise
+.env
+.DS_Store
+*.log
+
+frontend/public/monaco/
+*.egg-info/

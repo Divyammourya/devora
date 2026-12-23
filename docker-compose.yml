@@ -1,0 +1,33 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    environment:
+      DEVORA_ENVIRONMENT: production
+      DEVORA_DATABASE_URL: sqlite:////data/devora.db
+      DEVORA_WORKSPACE_ROOT: /data/workspaces
+      DEVORA_API_BASE_URL: ${DEVORA_API_BASE_URL:-https://api.openai.com/v1}
+      DEVORA_API_KEY: ${DEVORA_API_KEY:-}
+      DEVORA_MODEL: ${DEVORA_MODEL:-}
+    ports:
+      - "8000:8000"
+    volumes:
+      - devora-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE: http://localhost:8000
+    ports:
+      - "1420:80"
+    depends_on:
+      - backend
+
+volumes:
+  devora-data:
